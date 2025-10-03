@@ -1,0 +1,162 @@
+<%- include('partials/header') %>
+
+<section id="home" class="home">
+  <div class="content-home">
+    <div class="warna">
+      <img src="/images/pikialpian.png" alt="Piki Alpian" />
+
+      <div class="warna-text">
+        <div class="warna-text-scroll">
+          <h1>ELPYAND</h1>
+          <h2>VISUAL</h2>
+          <h3>VIDEOGRAPHER</h3>
+          <h4>EDITOR</h4>
+          <h5>UI/UX</h5>
+          <h6>DESIGNER</h6>
+          <h6>PHOTOGRAPHER</h6>
+
+          <h1>ELPYAND</h1>
+          <h2>VISUAL</h2>
+          <h3>VIDEOGRAPHER</h3>
+          <h4>EDITOR</h4>
+          <h5>UI/UX</h5>
+          <h6>DESIGNER</h6>
+          <h6>PHOTOGRAPHER</h6>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="about" class="about">
+  <div class="content-about">
+    <h1><span>Hello, </span>I'm Piki Alpian</h1>
+    <p>
+      Saya Piki Alpian, seorang videographer dengan passion dalam menangkap
+      momen dan menciptakan visual storytelling yang menarik. Dengan
+      pengalaman dalam berbagai proyek, mulai dari video komersial,
+      dokumenter, hingga konten kreatif, saya selalu berusaha menghadirkan
+      hasil terbaik yang sesuai dengan kebutuhan klien.
+    </p>
+    <a href="mailto:pikialpian5@gmail.com" class="btn-about">Contact me</a>
+  </div>
+</section>
+
+
+<section id="skills" class="skills">
+  <h1>Skills</h1>
+  <div class="swiper">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide">
+        <img src="/images/Adobe_After_Effects_CC_icon.svg" alt="After Effects" />
+      </div>
+      <div class="swiper-slide">
+        <img src="/images/Adobe_Photoshop_CC_icon.svg" alt="Photoshop" />
+      </div>
+      <div class="swiper-slide">
+        <img src="/images/Adobe_Premiere_Pro_CC_icon.svg" alt="Premiere Pro" />
+      </div>
+      <div class="swiper-slide">
+        <img src="/images/figma-1-logo-svgrepo-com.svg" alt="Figma" />
+      </div>
+      <div class="swiper-slide">
+        <img src="/images/Adobe_Illustrator_CC_icon.svg" alt="Illustrator" />
+      </div>
+    </div>
+
+    <div class="swiper-pagination"></div>
+  </div>
+</section>
+
+
+<section id="why" class="why">
+  <h1>Why Hire Me?</h1>
+  <div class="content-why">
+    <div class="why-kanan">
+      <p>Lebih dari 4 tahun berpengalaman di bidang videografi.</p>
+      <p>Terampil dalam manajemen waktu dan memenuhi deadline.</p>
+      <p>
+        Passionate tentang videografi dan selalu berusaha memberikan yang
+        terbaik.
+      </p>
+    </div>
+    <hr />
+    <div class="why-kiri">
+      <p>
+        Menguasai penggunaan kamera profesional dan software editing
+        terbaru.
+      </p>
+      <p>
+        Mampu bekerja dalam tim dan berkolaborasi dengan berbagai
+        profesional kreatif.
+      </p>
+      <p>Fleksibel dan dapat beradaptasi dengan berbagai jenis proyek.</p>
+      <p>Hasil video yang berdampak dan memenuhi tujuan klien.</p>
+    </div>
+  </div>
+</section>
+
+
+<section id="portofolio" class="portofolio">
+  <h1>Portfolio</h1>
+  <div class="content-portfolio">
+    <div class="content-port">
+      <img src="/images/video-akt.jpeg" alt="Video AKT" />
+      <img src="/images/cepat-usai.jpeg" alt="Cepat Usai" />
+      <img class="zaki" src="/images/zaki.png" alt="Zaki" data-video="/video/zaki.mp4" />
+      <img
+        class="teaser-ombus"
+        src="/images/teaserombus.jpeg"
+        data-video="/video/ombus.mp4"
+        alt="Teaser Ombus"
+      />
+      <img src="/images/hanna.jpeg" alt="Hanna" />
+      <img src="/images/sandyagama.png" alt="Sandy Agama" />
+    </div>
+    <div class="pemutar-video">
+      <button class="play-button">
+        <i class="bi bi-play-fill"></i>
+      </button>
+    </div>
+  </div>
+</section>
+
+
+<section id="testimoni" class="testimoni">
+  <div class="testimoni-content-wrapper">
+    <h1>Testimoni</h1>
+    <div class="form-testimoni">
+      <h3>Berikan Testimoni Anda</h3>
+      <form action="/testimoni" method="POST">
+        <input type="text" name="nama" placeholder="Nama Anda" required>
+        <textarea name="pesan" placeholder="Tulis testimoni Anda di sini..." required></textarea>
+        <button type="submit">Kirim Testimoni</button>
+      </form>
+    </div>
+    <hr class="pemisah-testimoni">
+  </div>
+
+  <div class="swiper testimoni-swiper" data-count="<%= testimoniCount %>">
+    <div class="swiper-wrapper">
+      <% if (testimonials && testimonials.length > 0) { %>
+        <% testimonials.forEach(testi => { %>
+          <div class="swiper-slide testimoni-slide">
+            <p>
+              "<%= testi.pesan %>"
+              <br>
+              <strong>— <%= testi.nama %></strong>
+            </p>
+          </div>
+        <% }) %>
+      <% } else { %>
+        <div class="swiper-slide">
+          <p class="no-testimoni">Belum ada testimoni. Jadilah yang pertama!</p>
+        </div>
+      <% } %>
+    </div>
+    <div class="swiper-pagination testimoni-pagination"></div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
