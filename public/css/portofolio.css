@@ -23,7 +23,7 @@ body {
 /* ============================================= */
 .navbar {
   background-color: transparent;
-  padding: 1rem;
+  padding: 1rem 2rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -43,16 +43,20 @@ body {
 .logo {
   font-style: italic;
   font-weight: 700;
-  font-size: 1.25rem;
-  z-index: 1001;
+  font-size: 1.5rem;
+  color: white;
 }
 
+/* MENU LIST (DEFAULT: MOBILE MODE) */
 .navbar ul {
   list-style: none;
-  padding: 0;
   margin: 0;
-  display: none; /* Hidden on mobile by default */
+  padding: 0;
+  display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+
   position: fixed;
   top: 0;
   right: 0;
@@ -60,27 +64,25 @@ body {
   max-width: 300px;
   height: 100vh;
   background-color: #1a1a1a;
+
   padding: 5rem 2rem 2rem;
-  gap: 1.5rem;
   transform: translateX(100%);
   transition: transform 0.3s ease-in-out;
 }
 
 .navbar ul.active {
-  display: flex;
   transform: translateX(0);
 }
 
 .navbar li {
-  margin: 0;
-  padding: 0;
+  width: 100%;
 }
 
 .navbar a {
   color: #a4a4a4;
   text-decoration: none;
   font-weight: 500;
-  font-size: 1.125rem;
+  font-size: 1rem;
   transition: color 0.3s ease;
 }
 
@@ -89,9 +91,10 @@ body {
   color: #ebb410;
 }
 
+/* HAMBURGER (MOBILE) */
 .hamburger {
   display: block;
-  font-size: 1.5rem;
+  font-size: 1.8rem;
   background: none;
   border: none;
   color: white;
@@ -102,22 +105,12 @@ body {
 /* ============================================= */
 /* HOME SECTION - MOBILE FIRST */
 /* ============================================= */
-.home {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  width: 100%;
-}
-
-.content-home{
-    width: 100%;
-}
-
 .warna {
+  position: relative; /* supaya anak-anak bisa absolute relatif ke sini */
+  width: 100%;
+  max-width: 1400px;
   display: flex;
-  flex-direction: column;
+  justify-content: center;
   align-items: center;
   gap: 2rem;
   width: 100%;
@@ -127,55 +120,55 @@ body {
 }
 
 .warna img {
-  width: 200px;
-  height: 400px;
+  width: 100%;
+  height: 500px;
   object-fit: cover;
   object-position: top;
   filter: grayscale(100%) brightness(40%);
-  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 30%, rgba(0, 0, 0, 1) 100%);
-  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 20%, rgba(0, 0, 0, 1) 100%);
-  flex-shrink: 0;
-  position: absolute; /* Membuat elemen bisa dilapiskan */
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%) scaleX(-1); /* Menggabungkan centering & flip */
-  z-index: 2; /* Angka lebih tinggi = lebih di depan */
+  -webkit-mask-image: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 1) 30%,
+    rgba(0, 0, 0, 1) 100%
+  );
+  mask-image: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 1) 20%,
+    rgba(0, 0, 0, 1) 100%
+  );
+  position: relative;
+  z-index: 2; /* gambar di tengah */
 }
 
 .warna-text {
+  position: absolute;
+  top: 50%; /* relatif tinggi container */
+  left: 0;
   width: 100%;
   overflow: hidden;
-  position: relative;
-  padding: 1rem 0;
 }
 
 .warna-text-scroll {
   display: flex;
   gap: 2rem;
-  /* KUNCI UTAMA: 
-     Memaksa container agar lebarnya pas dengan total lebar semua teks di dalamnya.
-     Ini membuat perhitungan animasi translateX(-50%) menjadi akurat. */
-  width: max-content; 
-  
-  /* DURASI: 
-     Saya perpanjang durasinya agar animasi tidak terlalu cepat, 
-     terutama di layar lebar. Anda bisa sesuaikan angka 40s ini. */
+  width: max-content;
   animation: scrollText 40s linear infinite;
-
   white-space: nowrap;
   will-change: transform;
 }
 
+/* animasi jalan ke kiri */
 @keyframes scrollText {
-  0% {
+  from {
     transform: translateX(0);
   }
-  100% {
+  to {
     transform: translateX(-50%);
   }
 }
 
-/* CSS YANG SUDAH DIPERBAIKI */
+/* style dasar semua heading */
 .warna h1,
 .warna h2,
 .warna h3,
@@ -183,7 +176,7 @@ body {
 .warna h5,
 .warna h6 {
   margin: 0;
-  flex-shrink: 0; /* <-- INI KUNCINYA: Mencegah teks menyusut */
+  flex-shrink: 0; 
   background: linear-gradient(
     90deg,
     rgba(255, 255, 255, 0.1) 0%,
@@ -196,8 +189,23 @@ body {
   animation: shimmer 12s infinite linear;
   cursor: default;
   padding: 0 1rem;
+  position: relative;
 }
 
+/* layering khusus */
+.warna h1,
+.warna h3,
+.warna h4,
+.warna h5,
+.warna h6 {
+  z-index: 1; /* di belakang gambar */
+}
+
+.warna h2 {
+  z-index: 3; /* di depan gambar */
+}
+
+/* ukuran font */
 .warna h1 {
   font-size: clamp(3rem, 15vw, 11rem);
   font-weight: 900;
@@ -205,13 +213,15 @@ body {
 }
 
 .warna h2 {
-  font-size: clamp(2rem, 10vw, 6.25rem);
+  font-size: clamp(1rem, 10vw, 6.25rem);
   font-weight: 700;
+  padding-bottom: 100px;
 }
 
 .warna h3 {
-  font-size: clamp(0.875rem, 3vw, 1.5625rem);
+  font-size: clamp(2rem, 3vw, 1.5625rem);
   opacity: 0.4;
+  padding-top: 60px;
 }
 
 .warna h4 {
@@ -220,7 +230,7 @@ body {
 }
 
 .warna h5 {
-  font-size: clamp(1.5rem, 7vw, 5rem);
+  font-size: clamp(5rem, 7vw, 5rem);
   font-weight: 600;
 }
 
@@ -232,8 +242,11 @@ body {
 .h6-2 h6 {
   font-size: clamp(0.875rem, 3vw, 1.5625rem);
   opacity: 0.5;
+    font-weight: 500;
+
 }
 
+/* shimmer effect */
 @keyframes shimmer {
   0% {
     background-position: -200%;
@@ -243,6 +256,7 @@ body {
   }
 }
 
+/* hover effect */
 .warna h1:hover,
 .warna h2:hover,
 .warna h3:hover,
@@ -270,6 +284,7 @@ body {
   letter-spacing: 1.5px;
   color: #c49508;
   margin-bottom: 1rem;
+  text-align: justify;
 }
 
 .about h1 span {
@@ -279,9 +294,10 @@ body {
 
 .about p {
   max-width: 900px;
-  margin: 1.25rem auto;
-  font-size: clamp(0.875rem, 2.5vw, 1rem);
+  margin: 0.80rem auto;
+  font-size: clamp(0.5rem, 2.5vw, 1rem);
   line-height: 1.8;
+  text-align: justify;
 }
 
 .btn-about {
@@ -359,6 +375,8 @@ body {
   opacity: 1;
 }
 
+
+
 /* ============================================= */
 /* WHY HIRE ME SECTION - MOBILE FIRST */
 /* ============================================= */
@@ -417,6 +435,7 @@ hr {
 .portofolio h1 {
   font-size: clamp(2rem, 10vw, 7.5rem);
   margin-bottom: 2rem;
+  color: #fff;
   opacity: 0.1;
 }
 
@@ -580,26 +599,26 @@ hr {
 }
 
 .testimoni-slide {
-  width: 100%;
-  max-width: 350px;
-  background-color: #222;
-  border: 1px solid #333;
-  border-radius: 15px;
-  padding: 1.5rem;
-  box-sizing: border-box;
-  height: auto;
-  min-height: 200px;
+  background-color: #2D2D2D;
+  border-radius: 20px;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  transition: transform 0.4s ease;
+  padding: 1.25rem;
+
+  width: 90%;          /* lebih lebar di mobile */
+  max-width: 350px;    /* batas maksimal biar ga kepanjangan */
+  min-height: 160px;   /* sedikit lebih tinggi */
+  margin: 0 auto;      /* supaya center */
 }
 
 .testimoni-slide p {
-  margin: 0;
-  font-size: clamp(0.875rem, 2.5vw, 1rem);
-  line-height: 1.6;
-  color: #f0f0f0;
-  text-align: left;
+  /* Aturan potong teks ini penting untuk mobile */
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
 }
 
 .testimoni-slide strong {
@@ -724,14 +743,41 @@ hr {
     padding: 0;
   }
 
+  .home {
+    min-height: auto;   /* jangan paksa 100vh */
+    padding: 2rem 0;    /* kasih jarak secukupnya */
+  }
+
   .warna {
-    flex-direction: column;
+    padding: 2rem 0;
+    gap: 1.5rem;
   }
 
   .warna img {
-    width: auto;
-    height: 1000px;
+    position: relative; /* jangan absolute di mobile */
+    top: unset;
+    left: unset;
+    transform: none;    /* biar nggak ketarik ke tengah */
+    width: 200px;       /* lebih kecil biar pas */
+    height: 350px;
+    margin: 0 auto;     /* tetap center */
   }
+
+  .warna-text {
+    text-align: center;
+    padding: 1rem 0;
+  }
+
+  .testimoni-slide {
+    width: 300px;      /* fix ukuran card biar sejajar */
+    min-height: 180px;
+  }
+
+  .testimoni-slide p {
+    /* Di desktop, mungkin kita ingin menampilkan lebih banyak teks */
+    -webkit-line-clamp: 6; /* Tampilkan hingga 6 baris teks */
+  }
+
 }
 
 /* ============================================= */
@@ -743,7 +789,7 @@ hr {
   }
 
   .home {
-    padding: 6rem 2rem 4rem;
+    padding: 1rem 2rem 4rem;
   }
 
   .warna {
@@ -792,8 +838,11 @@ hr {
     font-size: 18px;
   }
 
-  .home {
-    padding: 8rem 3rem 5rem;
+  .home{
+    padding: 0;
+  }
+  .warna{
+    padding: 0;
   }
 
   .about,

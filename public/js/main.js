@@ -165,7 +165,6 @@ var testimoniSwiper = new Swiper('.testimoni-swiper', {
   centeredSlides: true,
   slidesPerView: 'auto',
   
-  // Aktifkan loop hanya jika jumlah testimoni melebihi ambang batas
   loop: testimoniCount > loopThreshold ? true : false,
   
   coverflowEffect: {
@@ -176,7 +175,6 @@ var testimoniSwiper = new Swiper('.testimoni-swiper', {
     slideShadows: true,
   },
 
-  // Aktifkan autoplay hanya jika loop aktif
   autoplay: testimoniCount > loopThreshold ? {
     delay: 0,
     disableOnInteraction: false,
@@ -184,9 +182,25 @@ var testimoniSwiper = new Swiper('.testimoni-swiper', {
 
   speed: 5000,
   allowTouchMove: true,
-  
+
   pagination: {
     el: '.testimoni-pagination',
     clickable: true,
   },
+
+  // Tambahkan breakpoints supaya rapi
+  breakpoints: {
+    320: {   // mobile kecil
+      slidesPerView: 1,
+      spaceBetween: 10,
+    },
+    768: {   // tablet
+      slidesPerView: 2,
+      spaceBetween: 20,
+    },
+    1024: {  // desktop
+      slidesPerView: 3,
+      spaceBetween: 30,
+    }
+  }
 });
